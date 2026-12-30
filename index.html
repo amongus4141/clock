@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="bingbot" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Анимированная последовательность двоичных цифр.">
+  <title>Binary</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #000;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    main {
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+    }
+    #digits {
+      display: block;
+      font-size: clamp(2rem, 8vw, 6rem);
+      line-height: 1.25;
+      letter-spacing: .08em;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(255,255,255,.16);
+    }
+    #digits.first {
+      color: #d6bd78;
+      text-shadow: 0 0 12px rgba(214,189,120,.12);
+    }
+    @media (max-width: 480px) {
+      #digits { font-size: clamp(1.45rem, 7vw, 2.5rem); letter-spacing: .04em; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Повторяющаяся последовательность двоичных цифр">
+    <output id="digits" aria-live="off">01101001</output>
+  </main>
+  <script>
+    const sequence = [
+      "01101001",
+      "01010100",
+      "01101101",
+      "00110011",
+      "01000001",
+      "01001111",
+      "01101101",
+      "01000010",
+      "01111001",
+      "01011001"
+    ];
+
+    const display = document.getElementById("digits");
+    let index = 0;
+
+    function showNext() {
+      display.textContent = sequence[index];
+      display.classList.toggle("first", index === 0);
+      index = (index + 1) % sequence.length;
+    }
+
+    showNext();
+    setInterval(showNext, 120);
+  </script>
+</body>
+</html>
